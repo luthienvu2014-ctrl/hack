@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delta Force - Bộ Sưu Tập Emoji Động</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e11;
+      --bg-card: #14191f;
+      --accent-green: #00ff66;
+      --accent-green-hover: #00cc52;
+      --text-main: #f0f4f8;
+      --text-muted: #8b9bb4;
+      --border-color: #232c37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: rgba(11, 14, 17, 0.9);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--accent-green);
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      padding: 8px 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-green);
+      color: var(--bg-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 90px 8% 70px;
+      background: radial-gradient(circle at top, #18261f 0%, var(--bg-dark) 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 255, 102, 0.1);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 35px;
+      font-size: 1.1rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Emoji Showcase Grid */
+    .showcase {
+      padding: 60px 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 30px 20px;
+      text-align: center;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--accent-green);
+      transform: translateY(-5px);
+    }
+
+    .emoji-box {
+      font-size: 4rem;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    /* Hiệu ứng động mô phỏng Emoji */
+    .anim-pulse { animation: pulse 1.2s infinite ease-in-out; }
+    .anim-shake { animation: shake 0.8s infinite ease-in-out; }
+    .anim-spin  { animation: spin 3s infinite linear; }
+    .anim-bounce { animation: bounce 1s infinite ease-in-out; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-15deg); }
+      75% { transform: rotate(15deg); }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .card span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-download {
+      background: #1f2731;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      border-color: var(--accent-green);
+    }
+
+    /* Guide Section */
+    .guide {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 60px 8%;
+      margin-top: 40px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .step-item {
+      border-left: 3px solid var(--accent-green);
+      padding-left: 20px;
+    }
+
+    .step-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--accent-green);
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 8%;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--accent-green);
+      color: var(--bg-dark);
+      padding: 12px 24px;
+      font-weight: 700;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      z-index: 999;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">DELTA <span>EMOJI</span></div>
+    <a href="#collection" class="nav-btn">Khám Phá Ngay</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="badge">Phiên Bản Mùa Mới • Tactical Pack</div>
+    <h1>Bộ Sưu Tập Emoji Động <br>Delta Force</h1>
+    <p>Tải miễn phí bộ biểu cảm động (GIF/APNG) chuẩn sắc nét dành riêng cho Discord, TikTok, Livestream và cộng đồng game thủ chiến thuật.</p>
+    <div class="cta-group">
+      <a href="#collection" class="btn-primary">Tải Trọn Bộ (.ZIP)</a>
+    </div>
+  </section>
+
+  <!-- Showcase Grid -->
+  <section class="showcase" id="collection">
+    <div class="section-title">
+      <h2>Xem Trước Biểu Cảm Động</h2>
+      <p>Nhấn vào từng mục để tải file động chất lượng cao về thiết bị</p>
+    </div>
+
+    <div class="grid">
+      <!-- Item 1 -->
+      <div class="card">
+        <div class="emoji-box anim-pulse">🎯</div>
+        <h3>Headshot Chuẩn Xác</h3>
+        <span>Định dạng: GIF • 128x128px</span>
+        <button class="btn-download" onclick="downloadEmoji('Headshot_DeltaForce.gif')">Tải Emoji</button>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="card">
+        <div class="emoji-box anim-shake">💣</div>
+        <h3>Cảnh Báo Lựu Đạn</h3>
+        <span>Định dạng: APNG • 128x128px</span>
+        <button class="btn-download" onclick="downloadEmoji('Grenade_Alert.apng')">Tải Emoji</button>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="card">
+        <div class="emoji-box anim-spin">🚁</div>
+        <h3>Rút Quân Thành Công</h3>
+        <span>Định dạng: GIF • 128x128px</span>
+        <button class="btn-download" onclick="downloadEmoji('Extraction_Chopper.gif')">Tải Emoji</button>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="card">
+        <div class="emoji-box anim-bounce">🪖</div>
+        <h3>Chào Đồng Đội</h3>
+        <span>Định dạng: GIF • 128x128px</span>
+        <button class="btn-download" onclick="downloadEmoji('Squad_Salute.gif')">Tải Emoji</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide Section -->
+  <section class="guide">
+    <div class="section-title">
+      <h2>Hướng Dẫn Cài Đặt Nhanh</h2>
+    </div>
+    <div class="steps">
+      <div class="step-item">
+        <h4>01. Tải File Về Máy</h4>
+        <p>Chọn biểu cảm bạn yêu thích và tải tệp định dạng .GIF hoặc .APNG dung lượng nhẹ dưới 256KB.</p>
+      </div>
+      <div class="step-item">
+        <h4>02. Mở Cài Đặt Server</h4>
+        <p>Truy cập Discord Server của bạn, vào mục <strong>Cài đặt máy chủ &gt; Biểu cảm (Emoji)</strong>.</p>
+      </div>
+      <div class="step-item">
+        <h4>03. Tải Lên &amp; Sử Dụng</h4>
+        <p>Nhấn <strong>Tải lên Emoji</strong>, đặt tên mã lệnh (ví dụ: <code>:df_win:</code>) và sử dụng ngay trong kênh chat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Delta Force Community Fan Page. Thiết kế phục vụ cộng đồng game thủ.</p>
+  </footer>
+
+  <!-- Toast Thông Báo -->
+  <div id="toast">Đang chuẩn bị tải xuống...</div>
+
+  <script>
+    function downloadEmoji(fileName) {
+      const toast = document.getElementById('toast');
